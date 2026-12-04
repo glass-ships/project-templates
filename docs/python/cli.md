@@ -15,8 +15,8 @@ Its commands are examples of the package's utilities. Replace them with your own
 | `logger` | A message at each level, in the [logging](logging.md) format |
 | `loguru` | The same, with the [loguru setup](logging.md#loguru) |
 | `log_exception` | Logging a caught exception with its file and line |
-| `custom_exception` | Raising and catching a [`CustomException`](reference.md#python_project.exceptions.CustomException) with extra data |
-| `deprecated` | Calling a function marked with the [`deprecated`](reference.md#python_project.utils.deprecated.deprecated) decorator |
+| `custom_exception` | Raising and catching a [`CustomException`](reference.md#exceptions) with extra data |
+| `deprecated` | Calling a function marked with the [`deprecated`](reference.md#deprecation) decorator |
 
 ## Add a command
 

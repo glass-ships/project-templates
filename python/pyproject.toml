@@ -65,6 +65,20 @@ packages = ["src/python_project"]
 line-length = 120
 
 [tool.ruff.lint]
-select = ["A", "ARG", "ASYNC", "BLE", "E", "F", "FURB", "I", "N", "UP", "W"]
+select = [
+    "A",
+    "ARG",
+    "ASYNC",
+    "BLE",
+    "E",
+    "EXE",
+    "F",
+    "FURB",
+    "I",
+    "N",
+    "PIE",
+    "UP",
+    "W",
+]
 ignore = []
 # exclude = []
