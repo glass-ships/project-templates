@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../..">
-      <meta name="generator" content="zensical-0.1.5">
+      <meta name="generator" content="zensical-0.1.6">
     
     
       
@@ -34,7 +34,7 @@
       
         
       
-      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/modern/main.66234c7e.min.css">
       
         
           
@@ -59,7 +59,7 @@
       
     
     
-    <script>__md_scope=new URL("../../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -2253,6 +2253,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">AppButton</span><span class="w"> </span><span class="na">text</span><span class="o">=</span><span class="s">"Save"</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">save</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">&lt;</span><span class="nt">AppButton</span><span class="w"> </span><span class="na">text</span><span class="o">=</span><span class="s">"Docs"</span><span class="w"> </span><span class="na">icon</span><span class="o">=</span><span class="s">"arrow-up-right-from-square"</span><span class="w"> </span><span class="na">linkTo</span><span class="o">=</span><span class="s">"https://example.com"</span><span class="w"> </span><span class="na">newTab</span><span class="w"> </span><span class="p">/&gt;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">&lt;</span><span class="nt">AppButton</span><span class="w"> </span><span class="na">icon</span><span class="o">=</span><span class="s">"bars"</span><span class="w"> </span><span class="na">ariaLabel</span><span class="o">=</span><span class="s">"Menu"</span><span class="w"> </span><span class="na">design</span><span class="o">=</span><span class="s">"circle"</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">toggleMenu</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">&lt;</span><span class="nt">AppButton</span><span class="w"> </span><span class="na">icon</span><span class="o">=</span><span class="s">"trash"</span><span class="w"> </span><span class="na">ariaLabel</span><span class="o">=</span><span class="s">"Delete row 1"</span><span class="w"> </span><span class="na">design</span><span class="o">=</span><span class="s">"icon"</span><span class="w"> </span><span class="na">onClick</span><span class="o">=</span><span class="p">{</span><span class="nx">remove</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;</span>
 </code></pre></div>
 <hr />
 <h2 id="appbuttonbaseprops">AppButtonBaseProps<a class="headerlink" href="#appbuttonbaseprops" title="Permanent link">&para;</a></h2>
@@ -2273,8 +2274,13 @@
 </tr>
 <tr>
 <td><a id="property-design"></a> <code>design?</code></td>
-<td><code>"small"</code> | <code>"circle"</code> | <code>"normal"</code></td>
-<td><code>"normal"</code> is a rounded rectangle, <code>"circle"</code> is fully rounded, <code>"small"</code> is compact. Defaults to <code>"normal"</code>.</td>
+<td><code>"small"</code> | <code>"circle"</code> | <code>"normal"</code> | <code>"icon"</code></td>
+<td><code>"normal"</code> is a rounded rectangle, <code>"circle"</code> is fully rounded, <code>"small"</code> is compact. <code>"icon"</code> is a small borderless icon button for toolbars and table rows; it ignores <code>color</code>. Defaults to <code>"normal"</code>.</td>
+</tr>
+<tr>
+<td><a id="property-disabled"></a> <code>disabled?</code></td>
+<td><code>boolean</code></td>
+<td>Buttons only.</td>
 </tr>
 <tr>
 <td><a id="property-icon"></a> <code>icon?</code></td>
@@ -2317,6 +2323,11 @@
 <td>Not called for links.</td>
 </tr>
 <tr>
+<td><a id="property-spin"></a> <code>spin?</code></td>
+<td><code>boolean</code></td>
+<td>Spins the icon, to show that something is loading.</td>
+</tr>
+<tr>
 <td><a id="property-type"></a> <code>type?</code></td>
 <td><code>"link"</code> | <code>"button"</code> | <code>"submit"</code></td>
 <td><code>"submit"</code> submits the button's form. <code>"link"</code> renders a link, as does setting <code>linkTo</code>. Defaults to <code>"button"</code>.</td>
@@ -2336,7 +2347,8 @@
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">});</span>
 </code></pre></div>
 <p>Needs visible <code>text</code>, an <code>ariaLabel</code>, or both, so the button always has an accessible name.
-An <code>ariaLabel</code> replaces <code>text</code> as the accessible name; if you pass both, include the text in the label.</p>
+An <code>ariaLabel</code> replaces <code>text</code> as the accessible name; if you pass both, include the text in the label.
+A button without text also shows its <code>ariaLabel</code> as a tooltip.</p>
 
 
 
@@ -2437,7 +2449,7 @@ An <code>ariaLabel</code> replaces <code>text</code> as the accessible name; if 
       <script id="__config" type="application/json">{"annotate":null,"base":"../../../../..","features":["content.code.copy","navigation.indexes","navigation.instant","navigation.tabs","navigation.tabs.sticky","navigation.tracking"],"redirect":null,"search":"../../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.6e080b7b.min.js"></script>
       
       
     
