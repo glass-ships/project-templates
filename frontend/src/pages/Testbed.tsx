@@ -140,6 +140,12 @@ function TestButtons() {
             </form>
             <AppButton design="small" icon="vial" ariaLabel="Home" type="link" linkTo="/" />
           </AppFlex>
+          {/* icon: toolbar and table-row buttons, with a tooltip */}
+          <AppFlex direction="row">
+            <AppButton design="icon" icon="trash" ariaLabel="Delete" onClick={() => toast.info("Delete clicked")} />
+            <AppButton design="icon" icon="trash" ariaLabel="Delete (disabled)" disabled />
+            <AppButton design="icon" icon="rotate" ariaLabel="Refreshing" spin />
+          </AppFlex>
         </AppFlex>
       </AppCard>
     </AppSection>

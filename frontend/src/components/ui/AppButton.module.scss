@@ -47,6 +47,13 @@
   &:focus {
     box-shadow: 0 0 0 2px v.$grey;
   }
+  &:disabled,
+  &:disabled:hover {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+    box-shadow: none;
+  }
 
   /** Design variants */
   &.normal {
@@ -73,5 +80,37 @@
     padding: 0.25rem 0.5rem;
     border-radius: v.$rounded;
     width: fit-content;
+  }
+
+  // after the color variants, so it overrides their background
+  &.icon {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border-radius: 3px;
+    background: none;
+    box-shadow: none;
+    color: v.$text-muted;
+
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      filter: none;
+      box-shadow: none;
+      color: v.$text;
+      background: light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.1));
+    }
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+  }
+}
+
+.spin svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

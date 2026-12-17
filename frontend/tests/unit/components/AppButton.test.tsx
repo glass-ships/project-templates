@@ -119,6 +119,31 @@ describe("AppButton", () => {
     expect(button).not.toHaveClass(styles.text);
   });
 
+  it("shows the ariaLabel of a button without text as its tooltip", () => {
+    const { rerender } = render(<AppButton icon="trash" ariaLabel="Delete row 1" design="icon" />);
+    const button = screen.getByRole("button", { name: "Delete row 1" });
+    expect(button).toHaveClass(styles.icon);
+    expect(button).toHaveAttribute("title", "Delete row 1");
+
+    rerender(<AppButton text="Delete" ariaLabel="Delete row 1" />);
+    expect(screen.getByRole("button")).not.toHaveAttribute("title");
+  });
+
+  it("does not call onClick when disabled", async () => {
+    const onClick = vi.fn();
+    render(<AppButton icon="trash" ariaLabel="Delete" design="icon" disabled onClick={onClick} />);
+
+    await userEvent.click(screen.getByRole("button"));
+
+    expect(screen.getByRole("button")).toBeDisabled();
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("spins the icon when spin is set", () => {
+    render(<AppButton icon="rotate" ariaLabel="Refresh" design="icon" spin />);
+    expect(screen.getByRole("button")).toHaveClass(styles.spin);
+  });
+
   it("colors the icon like the button text unless iconColor is set", () => {
     render(<AppButton icon="bars" ariaLabel="Menu" />);
     expect(screen.getByRole("button").querySelector("svg")).toHaveAttribute("color", "currentColor");
